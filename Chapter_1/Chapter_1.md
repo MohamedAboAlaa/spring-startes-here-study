@@ -9,7 +9,7 @@ An **application framework** is a set of common software functionalities that pr
 
 **Key analogy:** Think of ordering a wardrobe from IKEA — but instead of receiving only the parts for your wardrobe, you receive *all possible furniture parts*. It's your job to identify the right components and assemble them correctly.
 
-> 📷 **[Insert Figure 1.1 — Page 3]** *(The UAssemble wardrobe analogy diagram)*
+![](p1.png)
 
 **Why reuse instead of reinventing the wheel?**
 - Saves time and money
@@ -31,7 +31,7 @@ An **application framework** is a set of common software functionalities that pr
 
 Everything else — security, logging, data persistence, transactions, caching, data transfer — is the hidden "plumbing" that makes up most of an app's codebase.
 
-> 📷 **[Insert Figure 1.2 — Page 4]** *(The iceberg diagram showing business logic on top and all the supporting layers below)*
+![](p2.png)
 
 **Use case** = the reason a person uses the app (e.g., "requesting a car" in a rideshare app, or "ordering a pizza" in a food delivery app).
 
@@ -52,7 +52,7 @@ Spring is not just a single framework — it's an **ecosystem of frameworks**.
 | **Spring Data Access** | Connecting to SQL databases, transactions, JDBC |
 | **Spring Testing** | Tools for unit and integration testing |
 
-> 📷 **[Insert Figure 1.3 — Page 6]** *(The solar system diagram: Spring Core at the center, other modules as planets)*
+![](p3.png)
 
 ### Key Projects in the Broader Ecosystem
 
@@ -71,7 +71,7 @@ Spring is not just a single framework — it's an **ecosystem of frameworks**.
 - **Without IoC:** Your application controls and calls its dependencies.
 - **With IoC:** The *framework* controls your application — it creates objects, calls methods, and manages execution based on your configurations.
 
-> 📷 **[Insert Figure 1.4 — Page 6]** *(The two-part diagram showing "Without IoC" vs "With IoC")*
+![](p4.png)
 
 The IoC container is also called the **Spring Context**. You register objects with it, and Spring manages them for you.
 
@@ -90,11 +90,11 @@ The most common use case. A backend app:
 - Communicates with other backend services
 - May use message brokers
 
-> 📷 **[Insert Figure 1.5 — Page 10]** *(Architecture diagram of a backend app interacting with clients, databases, and other services)*
+![](p5.png)
 
 Spring tools used here:
 
-> 📷 **[Insert Figure 1.6 — Page 11]** *(Diagram showing Spring IoC, Spring MVC/WebFlux, Spring Data, Spring Security, Spring Boot, Spring Integration mapped to backend responsibilities)*
+![](p6.png)
 
 ### 5.2 Automation Testing Apps
 Used for **end-to-end testing** of systems. Benefits from Spring because:
@@ -102,9 +102,9 @@ Used for **end-to-end testing** of systems. Benefits from Spring because:
 - Spring Data connects to databases for data validation
 - Spring Integration sends messages to queues/topics to simulate scenarios
 
-> 📷 **[Insert Figure 1.7 — Page 12]** *(CI pipeline diagram: developer → Git → Jenkins → test results → team notification)*
+![](p7.png)
 
-> 📷 **[Insert Figure 1.8 — Page 13]** *(Diagram of a testing app using Spring MVC, Spring Data, and Spring Integration)*
+![](p8.png)
 
 ### 5.3 Desktop Applications
 Less common today, but Spring IoC can still manage object instances and improve code maintainability. Spring can also handle backend communication (REST calls, caching).
