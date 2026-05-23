@@ -22,7 +22,7 @@ Maven is the build tool used to manage dependencies and build Spring projects. Y
 
 ### Maven Project Structure
 
-> 📷 **[Insert Figure 2.3 — Page 5]** *(Maven project folder structure: src/main/java, src/main/resources, src/test/java, pom.xml)*
+![](p1.png)
 
 | Folder / File | Purpose |
 |---|---|
@@ -56,7 +56,7 @@ This is where you declare external dependencies. Maven downloads them automatica
 </dependencies>
 ```
 
-> 📷 **[Insert Figure 2.6 — Page 8]** *(External Libraries folder after adding Spring context dependency — showing spring-beans, spring-core, spring-jcl, spring-jdbc, spring-tx jar files)*
+![](p2.png)
 
 > 💡 Spring is **modular** — you only add the parts you actually use. Adding `spring-context` pulls only what's needed for the context.
 
@@ -70,9 +70,9 @@ Once the dependency is added, you create the context using `AnnotationConfigAppl
 var context = new AnnotationConfigApplicationContext();
 ```
 
-> 📷 **[Insert Figure 2.7 — Page 9]** *(Diagram: Parrot instance and empty Spring context exist separately — goal is to move Parrot into the context)*
+![](p3.png)
 
-> 📷 **[Insert Figure 2.8 — Page 11]** *(Side-by-side: "What you did" = Parrot outside context, "What you want to achieve" = Parrot inside context)*
+![](p4.png)
 
 ---
 
@@ -90,7 +90,7 @@ var context = new AnnotationConfigApplicationContext();
 
 **Three steps:**
 
-> 📷 **[Insert Figure 2.9 — Page 12]** *(Step diagram: Step 1 = @Configuration class, Step 2 = @Bean method, Step 3 = pass config class to AnnotationConfigApplicationContext)*
+![](p5.png)
 
 **Step 1 — Create a configuration class:**
 ```java
@@ -140,7 +140,7 @@ String hello() { return "Hello"; }
 Integer ten() { return 10; }
 ```
 
-> 📷 **[Insert Figure 2.10 — Page 15]** *(Spring context containing Parrot, "Hello" String, and 10 Integer)*
+![](p6.png)
 
 ---
 
@@ -159,7 +159,7 @@ Parrot parrot2() { ... } // name = "Miki"
 Parrot parrot3() { ... } // name = "Riki"
 ```
 
-> 📷 **[Insert Figure 2.11 — Page 16]** *(Spring context with parrot1, parrot2, parrot3 — each with a unique identifier)*
+![](p7.png)
 
 **⚠️ Problem:** If you try to get a bean just by type when multiple exist, Spring throws `NoUniqueBeanDefinitionException`.
 
@@ -202,7 +202,7 @@ Instead of writing a `@Bean` method, you annotate the **class itself**, and Spri
 
 **Two steps:**
 
-> 📷 **[Insert Figure 2.12 — Page 19]** *(Step 1: @Component on the Parrot class; Step 2: @ComponentScan on the config class pointing to the package)*
+![](p8.png)
 
 **Step 1 — Annotate the class:**
 ```java
@@ -270,7 +270,7 @@ if (condition) {
 }
 ```
 
-> 📷 **[Insert Figure 2.13 — Page 23]** *(From a collection of parrots, only green ones are added to the Spring context using a loop + registerBean)*
+![](p9.png)
 
 **Method signature:**
 ```java
@@ -282,7 +282,7 @@ if (condition) {
 );
 ```
 
-> 📷 **[Insert Figure 2.14 — Page 25]** *(Annotated diagram of the registerBean() method call showing each parameter's role)*
+![](p10.png)
 
 **Example:**
 ```java
