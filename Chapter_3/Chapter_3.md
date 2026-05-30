@@ -289,6 +289,8 @@ When Spring has **more than one bean of the same type** and needs to inject one,
       → NO: throw exception (NoUniqueBeanDefinitionException)
 ```
 
+![](p14.svg)
+
 ---
 
 ### 7.1 Matching by Parameter Name
