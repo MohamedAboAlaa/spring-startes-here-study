@@ -222,7 +222,7 @@ Requested bean is currently in creation: Is there an unresolvable circular refer
 
 **Fix 2:** Change from Constructor Injection to Setter or Field Injection, as Spring in Constructor Injection is forced to get the dependency while making the object, but in Setter or Field, Spring can make new empty objects and then connect them.
 
-**Fix 3:** Use `@Long` annotation, as you put this annotation on one of both constructors as this tells Spring to make a Proxy Object and doesn't read the real dependency untill we call it while working.
+**Fix 3:** Use `@Lazy` annotation, as you put this annotation on one of both constructors as this tells Spring to make a Proxy Object and doesn't read the real dependency untill we call it while working.
 
 
 Person's class
