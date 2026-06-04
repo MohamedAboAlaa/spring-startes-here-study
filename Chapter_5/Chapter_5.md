@@ -29,6 +29,7 @@ This chapter covers **how and when Spring creates beans** and manages their life
 ---
 
 ![](p1.png)
+
 *Singleton Pattern vs Spring's Singleton Scope — shows how Spring allows multiple instances of the same type with different names.*
 
 ---
@@ -59,6 +60,7 @@ System.out.println(cs1 == cs2); // true ✅
 ---
 
 ![](p2.png)
+
 *Shows how a singleton bean is stored in the Spring context with one instance under one name, and both getBean() calls return the same reference.*
 
 ---
@@ -99,9 +101,11 @@ System.out.println(
 ---
 
 ![](p3.png)
+
 *Class diagram showing CommentService and UserService both depending on CommentRepository.*
 
 ![](p4.png)
+
 *Spring context diagram showing how @Autowired injects the same singleton CommentRepository reference into both service beans.*
 
 ---
@@ -116,6 +120,7 @@ System.out.println(
 ---
 
 ![](p5.png)
+
 *Diagram of T1 and T2 threads both accessing the same singleton commentRepository — illustrating the race condition risk.*
 
 ---
@@ -214,6 +219,7 @@ System.out.println(cs1 == cs2); // false ✅ — different instances
 ---
 
 ![](p6.png)
+
 *Shows the Spring context with a coffee plant icon (not a coffee bean) to represent prototype beans — a new instance is grown each time you ask for one. cs1 ≠ cs2, so output is "false".*
 
 ---
@@ -235,9 +241,11 @@ s1.getCommentRepository() == s2.getCommentRepository(); // false ✅
 ---
 
 ![](p7.png)
+
 *Threads T1 and T2 each get a different prototype bean instance — no race condition possible.*
 
 ![](p8.png)
+
 *CommentService and UserService each get their own separate CommentRepository instance because it's prototype-scoped.*
 
 ---
@@ -270,9 +278,11 @@ public class CommentProcessor {
 ---
 
 ![](p9.png)
+
 *CommentService uses CommentProcessor (a mutable object) to implement its use case logic.*
 
 ![](p10.png)
+
 *CommentProcessor also depends on CommentRepository — so it needs to be a Spring bean to benefit from DI. This is why it becomes a prototype bean.*
 
 ---
