@@ -10,6 +10,7 @@ In Chapter 7, we built a first web app — but its content was **static**: the s
 Real apps rarely work that way. Think of an online shop's cart page: the same URL (`manning.com/cart`) shows *different* data depending on what the user has added. That's a **dynamic view**.
 
 ![](1.png)
+
 *(Manning cart example: same page, different content before/after adding a product)*
 
 **This chapter covers:**
@@ -22,6 +23,7 @@ Real apps rarely work that way. Think of an online shop's cart page: the same UR
 ## 2. Recap: The Spring MVC Flow
 
 ![](2.png)
+
 *(Client ↔ server: HTTP request in, HTTP response out; backend may talk to a database)*
 
 1. The client sends an HTTP request to the web server.
@@ -31,6 +33,7 @@ Real apps rarely work that way. Think of an online shop's cart page: the same UR
 5. The response is sent back to the client.
 
 ![](3.png)
+
 *(Spring MVC flow diagram: Dispatcher Servlet → Handler Mapping → Controller → View Resolver → "Product list" data flowing into the view)*
 
 **The missing piece:** step 4 needs to change. The controller must not only return a view name — it must also **send data** to that view, so the same view can render different content per request.
@@ -100,6 +103,7 @@ public class MainController {
 **Result:**
 
 ![](4.png)
+
 *("Welcome Katy!" rendered with "Katy" in red)*
 
 > Now, whatever the controller sends, the view uses.
@@ -134,6 +138,7 @@ Use request parameters when:
 **Typical use case:** optional search/filter criteria.
 
 ![](5.png)
+
 *(Search example: `/products?brand=honda` then `/products?brand=honda&price=7000` — optional filters)*
 
 ### 5.1 Reading a Request Parameter with `@RequestParam`
@@ -154,6 +159,7 @@ public class MainController {
 ```
 
 ![](6.png)
+
 *(Client sends `color=blue` → dispatcher servlet → controller reads it → sets on Model → view renders it)*
 
 **URL syntax:**
@@ -179,6 +185,7 @@ public String home(
 ```
 
 ![](7.png)
+
 *(Anatomy of `http://localhost:8080/home?color=blue&name=Jane`: query start, key, value, `&` separator)*
 
 > ⚠️ **Default behavior:** a request parameter is **mandatory** by default. Missing it → HTTP `400 Bad Request`. Make it optional with `@RequestParam(required = false)`.
@@ -215,6 +222,7 @@ public class MainController {
 - The parameter name annotated with `@PathVariable` **must match** the path variable name.
 
 ![](8.png)
+
 *(`{color}` in the path maps to the `@PathVariable String color` parameter)*
 
 **Test URLs:**
@@ -251,6 +259,7 @@ So far, every example used **GET** (implicitly — it's `@RequestMapping`'s defa
 | DELETE | Delete data |
 
 ![](9.png)
+
 *(GET = "Give me this book", POST = "Add this book", PUT = "Change the details", PATCH = "Change only the stock", DELETE = "Remove the book")*
 
 > ⚠️ **Never use an HTTP method against its designed purpose** — e.g., don't use GET to change data. It's technically possible but a bad practice.
@@ -345,6 +354,7 @@ public class ProductsController {
 - `th:each` iterates over the collection, rendering one `<tr>` per product.
 
 ![](10.png)
+
 *(GET /products flow: Dispatcher Servlet → ProductController → ProductService → product list → View Resolver → HTTP response)*
 
 ### 8.5 Adding the POST Action
@@ -436,6 +446,7 @@ public class ProductsController {
 **Result:**
 
 ![](11.png)
+
 *(Products table with "beer" and "chocolate"; form below with Name/Price inputs and "Add product" button)*
 
 ### 8.8 Shortcut: Binding the Model Directly as a Parameter
