@@ -21,6 +21,7 @@ In **web apps**, Spring adds **three more scopes**, relevant only when there's a
 - Step 3 — Count all login requests, across all users → use an **application-scoped** bean.
 
 ![](1.png)
+
 *(Figure 9.1 — The three implementation steps: request scope for login logic, session scope for logged-in user details, application scope for the login counter)*
 
 ---
@@ -32,6 +33,7 @@ In **web apps**, Spring adds **three more scopes**, relevant only when there's a
 A **request-scoped bean** is an object Spring creates **fresh for every HTTP request**. The app can only use that instance for the request that created it — any other request (same client or different) gets its own new instance.
 
 ![](2.png)
+
 *(Figure 9.2 — For every HTTP request, Spring provides a new instance of the request-scoped bean; different requests get different object hashes)*
 
 ### Key aspects of request-scoped beans
@@ -60,6 +62,7 @@ A **request-scoped bean** is an object Spring creates **fresh for every HTTP req
 **Goal:** a login form asking for username/password. Correct credentials (`natalie` / `password`) → "You are now logged in." Incorrect → "Login failed!"
 
 ![](3.png)
+
 *(Figure 9.3 — Controller finds out if credentials are valid and sends a message to the view)*
 
 **`login.html`** (in `resources/templates`):
@@ -95,6 +98,7 @@ public class LoginController {
 ```
 
 ![](4.png)
+
 *(Figure 9.4 — Login form: valid credentials show "You are now logged in"; invalid credentials show "Login failed!")*
 
 **`LoginController` — POST action (handles the form submit, logic not yet wired):**
@@ -127,6 +131,7 @@ public class LoginController {
 ```
 
 ![](5.png)
+
 *(Figure 9.5 — The dispatcher servlet calls the controller's action on submit; the controller sends a message to the view, which displays it under the form)*
 
 ### 2.3 Wiring in the Request-Scoped Bean
@@ -140,6 +145,7 @@ The credentials, however, are a different story:
 → This is exactly what a **request-scoped bean** is for. Introduce `LoginProcessor`.
 
 ![](6.png)
+
 *(Figure 9.6 — `LoginProcessor` is request-scoped; Spring creates a new instance per HTTP request; the controller calls it to validate credentials)*
 
 **`LoginProcessor`** — annotate with `@RequestScope` (and a stereotype like `@Component` so Spring manages it as a bean):
@@ -169,6 +175,7 @@ public class LoginProcessor {
 Run the app at `localhost:8080`:
 
 ![](7.png)
+
 *(Figure 9.7 — Empty login form; valid credentials → "You are now logged in."; invalid credentials → "Login failed!")*
 
 ---
@@ -180,9 +187,11 @@ Run the app at `localhost:8080`:
 A **session-scoped bean** is an object Spring creates **once per HTTP session** and links to that client's session. The same instance is reused across all of that client's requests for as long as the session stays active. This lets you carry state (e.g., "is this user logged in?") across multiple requests.
 
 ![](8.png)
+
 *(Figure 9.8 — Richard's session-scoped bean instance is reused across his requests; Daniella gets her own separate instance for her session)*
 
 ![](9.png)
+
 *(Figure 9.9 — Side-by-side comparison: request scope creates a new instance per request; session scope creates one instance per session, shared across that client's requests)*
 
 **Typical uses:** keeping login state as a user browses; an online shopping cart that remembers items added across pages.
@@ -204,6 +213,7 @@ A **session-scoped bean** is an object Spring creates **once per HTTP session** 
 4. Redirect the user from login to the main page after successful authentication.
 
 ![](10.png)
+
 *(Figure 9.10 — Four-step plan: session bean for logged-in user → main page → guard the main page → redirect after login)*
 
 **`LoggedUserManagementService`** — session-scoped bean:
@@ -253,6 +263,7 @@ public class LoginProcessor {
 Because `LoggedUserManagementService` is session-scoped, the username set here stays available for **every request in that HTTP session** — Spring automatically routes each request to the correct session, even with multiple users logged in concurrently.
 
 ![](11.png)
+
 *(Figure 9.11 — Login flow: valid credentials → store username in session bean → redirect to main page; invalid → redirect back to login with failure message)*
 
 ### 3.3 Guarding the Main Page
@@ -260,6 +271,7 @@ Because `LoggedUserManagementService` is session-scoped, the username set here s
 `MainController`, mapped to `/main`, checks whether `LoggedUserManagementService` already holds a username. If not, redirect to `/`.
 
 ![](12.png)
+
 *(Figure 9.12 — "Is the username already in the session-scoped bean?" is equivalent to "did the user already log in?"; No → redirect to login; Yes → show main page)*
 
 ```java
@@ -374,6 +386,7 @@ public class LoginController {
 ```
 
 ![](13.png)
+
 *(Figure 9.13 — Full flow: login → redirected to main page ("Welcome, natalie") → click Log out → redirected back to the login form)*
 
 
@@ -422,6 +435,7 @@ Here, we're applying a global web architecture pattern called the PRG Pattern (P
 An **application-scoped bean** has exactly **one instance for the whole application** — shared by **every** HTTP request from **every** client.
 
 ![](14.png)
+
 *(Figure 9.14 — All requests from Richard and Daniella share the same `LoginCountService` instance in the Spring context)*
 
 ### ⚠️ Important: Application Scope vs. Singleton
@@ -541,6 +555,7 @@ public class MainController {
 ```
 
 ![](15.png)
+
 *(Figure 9.15 — Main page showing "Welcome, natalie!" and "Your login number is 5")*
 
 ---
