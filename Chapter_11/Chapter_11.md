@@ -13,6 +13,8 @@ In a real backend made of multiple services, components must "speak" to each oth
 
 > *(Backend components calling each other's REST endpoints — a frontend calls the backend, and backend services call other backend services)*
 
+- المفروض انه هنتكلم عن طرق بيتكلم بيها السيرفرات مع بعض 
+
 **Three ways to call REST endpoints in Spring, covered in this chapter:**
 
 | Tool | Status | Recommended for |
