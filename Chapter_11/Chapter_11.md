@@ -13,7 +13,10 @@ In a real backend made of multiple services, components must "speak" to each oth
 
 > *(Backend components calling each other's REST endpoints — a frontend calls the backend, and backend services call other backend services)*
 
-- المفروض انه هنتكلم عن طرق بيتكلم بيها السيرفرات مع بعض 
+- المفروض انه هنتكلم عن طرق بيتكلم بيها السيرفرات مع بعض. طب ليه انا ك سيرفر مقدرش اكلم سيرفرات تانية زي ما اليوزر بيكلمني؟ الفكرة انه لما السيرفرات بتتلكم مع بعض بيتعمل تظبيط لكذا حاجة زي ال connection و ال Serialization و اضافة ال Headers و ال Body فكل ده انا مضطر اعمله في كل مرة ابعت Request و احتمالية خطئي كبيرة ده غير انه duplicate code فعشان كدا بنستخدم الطرق دي لانها مجهزة و شايلة عني العبئ ده و خلتني اركز في ال Business Logic بس و الطرق دي فيه منها اللي جاهز كليا زي OpenFeign و فيه اللي بحتاج اكتب جزء يدوي زي RestTemplate و WebClient.
+
+- **ملحوظة**: ال OpenFeign و ال RestTemplate دول اسمهم Blocking يعني ال Thread بيخش لازم يخلص كل المطلوب في التاسك من أولها لأخرها فبالتالي لو فيه جزء من التاسك انك مستني قراية من I/O و ده بياخجد وقت فهتستني علي الفاضي و استهلاك ملوش لازمة للموارد في حين انه ممكن تروح تعمل تاسك تانية. ف ساعتها ال WebClient كان حل للحاجات دي و اللي اسمها Reactive Programming و اللي فيهاال Threads كلها بتتعامل مع ال Task كأنه صندوق مهام بحيث لو فيه تاسك فيروح Thread ينفذها و لو لاقي مفسه هيقعد مستني علي الفاضي فبيروح سايبها و يشوفله شغلانة و لما الرد يجي فأي Thread فاضي (مش شرط اللي كان موجود قبل كدا) يروح يكمل.
+لتفاصيل اكتر عن ال Reactive Programming بص هنا مهم[](Reactive_Programming.md).
 
 **Three ways to call REST endpoints in Spring, covered in this chapter:**
 
