@@ -78,6 +78,14 @@ public class PaymentsController {
 
 This runs on port **8080** (Spring Boot default) and is the target for all three approaches below.
 
+
+- حط في الاعتبار انه ال 3 طرق لازم نعمل proxy لكل سيرفر هنتعامل معاه جوا السيرفر الوسيط و طبعا بعمل proxy عشان مبدأ ال Separation of concerns اللي spring واجع دماغنا به.
+- خلي بالك تاني بيكون proxy file لكل سيرفر هتعامل معاه.
+- طب سؤال هو انا بعمل حوار ال proxy و هندلة المواضيع دي في كل السيرفرات؟ لا يبويا انت بتعمل حوار ال proxy و الكلام الجامد ده في السيرفر اللي هيبعت يعني اللي هيعمل Request انما السيرفرات اللي مجرد هتستقبل بس دي زي ما هي مش بعمل فيها اي طريقة من ال 3 طرق بس لو هي هتعمل Request ليا يبقي هعمل لها.
+- في ال controller لو ال endpoint دي بيني و بين اليوزر يبقي ال parameters بتاعت الميثود دي اللي هتجيلي من اليوزر و ال return type دي الداتا اللي هترجعله و لو ال endpoint بيني و بين سيرفر يبقي ال parameters دي اللي هبعتها للسيرفر التاني و بستقبل منه return type بحيث انا جوا ميثود ال controller بستخدم ال proxy بحيث بنادي ب ميثود بتاعته للتعامل مع ال endpoint دي بنفس الفكرة ال parameters ده اللي هبعته للسيرفر التاني و ال return type ده اللي هيتقبله.
+- ال OpenFeign هو الوحيد اللي بكتب annotations بتاعت ال sttaus اللي زي اللي في ال controller و كذلك ال parameters (يعني هتكتب RestHeader@ و RestBody@ و هكذا)
+- فيه حاجة اسمها DTO يعني Data Transfer Object و ده حاجة مهمة جدا جدا في التعامل بين السيرفرات و ال objects اللي بتتنقل بينهم ف اقرأ من هنا للتفصيل  [DTOs.md](DTOs.md)
+
 ---
 
 ## 3. Approach 1 — OpenFeign (Recommended)
@@ -174,6 +182,12 @@ curl -X POST -H 'content-type:application/json' -d '{"amount":1000}' \
 Received request with ID 1c518ead-2477-410f-82f3-54533b4058ff ;Payment Amount: 1000.0
 ```
 
+- يعني باختصار كدا الخطوات كالتالي:
+  - بتعمل interface و بيكون ده ال proxy بتاعك و بتعمل annotation فوق و هي @FeignClient و بتباصي ال name و دي اسم ال Bean (ملهاش لازمة ليك حاليا) و ال url و ده بتباصي فيه placeholder بحيث ده اسم بين {}$ و جوا ال application.properities بتحط مكان الاسم ده ال url بتاع السيرفر التاني.
+  - بعدين بروح ال Configuration file و جواه بعمل Enable لل OpenFeign و اديله ال path لل proxy file.
+  - جوا ال interface بجهز ال methods بتاعت كل ال endpoints اللي هتعامل بيها مع السيرفر التانيو احط النوع هل @PostMapping و لا @GetMapping زي ما بنعمل و بحط الميثود و ال parameters و ال return type و خلاص. و دي حلاوة و سهولة ال OpenFeign انه ال OpenFeign Client هو اللي بيعمل ال implementation لل interface بتاعك ف مش هتشيل هم.
+  بعدها تروح لل Controller و ده ثابت في ال 3 طرق يدوب هتعمل inject لل proxy و تنادي به جوا الميثود بتاعتك زي اي controller عادي.
+  
 ---
 
 ## 4. Approach 2 — RestTemplate
@@ -269,6 +283,10 @@ curl -X POST -H 'content-type:application/json' -d '{"amount":1000}' \
   "amount":1000.0
 }
 ```
+
+- يعني باختصار دي الخطوات:
+  - بنعمل ال proxy بس في شكل class و بديله @Component او اعمل له inject بطريقة ال Bean@ في ملف ال configuration و بعدين جوا الكلاس بعمل inject لل RestTemplate Bean و بجهز ال url عن طريق بعمل متغير String و فوقه @Value(${}) و ده من ملف application.properities زي منتا عارف و بعدين نيجي للميثود بتاعت ال endpoint.
+  - بعدها جوا الميثود بجهز ال Header عن طريق اكريت object منه و اضيف ال header ليه و بعدين بجهز ال httpEntity و دي اللي ببعت فيها ال body و ال headre object بعدين بكريت ResponseEntity من نوع ال body return type و بنادي ال exchange() باستخدام bean ال rest و اللي بباصيلها 4 حاجات: ال uri (و ده عبارة عن ال url و معاه ال path و اللي هي ال endpoint يعني زي payment/) و نوع ال status و ال httpEntity و نوع ال body عن طريق bodyName.class.
 
 ---
 
