@@ -99,6 +99,7 @@
 
 - [Revision Notes](Chapter_14/Chapter_14.md)
 - [PDF](Chapter_14/ch14.pdf)
+- [JPA & Hibernate](Chapter_14/JPA_Hibernate/)
 
 ---
 
