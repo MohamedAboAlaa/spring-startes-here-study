@@ -1,4 +1,4 @@
-# Lombok Guide (Simple English)
+# Lombok Guide
 
 ## 1. What is Lombok?
 
