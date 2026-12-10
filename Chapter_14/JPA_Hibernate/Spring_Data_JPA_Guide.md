@@ -11,12 +11,14 @@
 ## المحتويات
 
 **[Part 1 — The Fundamentals](#part-1--the-fundamentals)**
+
 1. [What is Spring Data JPA?](#1-what-is-spring-data-jpa)
 2. [SQL vs JDBC vs ORM vs JPA vs Hibernate vs Spring Data JPA](#2-الفرق-بين-sql-و-jdbc-و-orm-و-jpa-و-hibernate-و-spring-data-jpa)
 3. [How Spring Data JPA Works](#3-how-spring-data-jpa-works)
 4. [Create Your First Project (Setup)](#4-create-your-first-spring-data-jpa-project)
 
 **[Part 2 — Entities and Repositories](#part-2--entities-and-repositories)**
+
 5. [What is an Entity?](#5-what-is-an-entity)
 6. [Primary Key and @Id](#6-primary-key-and-id)
 7. [@Column Annotation](#7-column-annotation)
@@ -28,6 +30,7 @@
 13. [Query Methods](#13-query-methods--كتابة-queries-من-غير-sql)
 
 **[Part 3 — Relationships Between Tables](#part-3--relationships-between-tables)**
+
 14. [One-to-One](#14-one-to-one-relationship)
 15. [One-to-Many](#15-one-to-many-relationship)
 16. [Many-to-One](#16-many-to-one-relationship)
@@ -36,6 +39,7 @@
 19. [Fetch Types — Lazy vs Eager](#19-fetch-types--lazy-vs-eager)
 
 **[Part 4 — Advanced Queries](#part-4--advanced-queries)**
+
 20. [@Query Annotation (JPQL)](#20-query-annotation)
 21. [More JPQL Examples](#21-more-jpql-examples)
 22. [Native SQL Queries](#22-native-sql-queries)
@@ -47,6 +51,7 @@
 28. [Specifications](#28-specifications)
 
 **[Part 5 — Advanced Concepts](#part-5--advanced-concepts)**
+
 29. [Transactions](#29-what-is-a-transaction)
 30. [Dirty Checking & Entity States](#30-dirty-checking)
 31. [Persistence Context](#31-persistence-context)
@@ -56,6 +61,7 @@
 35. [Entity Lifecycle Callbacks](#35-entity-lifecycle-callbacks)
 
 **[Part 6 — Build a Complete Project](#part-6--build-a-complete-project)**
+
 36. [Understanding the Layers](#36-understanding-the-layers)
 37. [Step 1 — Student Entity](#37-step-1--create-student-entity)
 38. [Step 2 — StudentRepository](#38-step-2--create-studentrepository)
@@ -64,20 +70,24 @@
 41. [Step 5 — Test with Postman](#41-step-5--test-the-project-with-postman)
 
 **[Part 7 — Best Practices & Common Mistakes](#part-7--important-best-practices)**
+
 42. [Best Practices](#42-best-practices-in-spring-data-jpa)
 43. [Common Mistakes](#43-common-mistakes)
 
 **[Part 8 — Interview Questions](#part-8--interview-questions)**
+
 44. [Basic Questions](#44-basic-questions)
 45. [Intermediate Questions](#45-intermediate-questions)
 46. [Advanced Questions](#46-advanced-questions)
 
 **[Part 9 — Final Revision](#part-9--final-revision)**
+
 47. [Annotations Cheat Sheet](#47-most-important-annotations-cheat-sheet)
 48. [Repository Methods Cheat Sheet](#48-most-important-repository-methods)
 49. [The Complete Picture](#49-the-complete-picture)
 
 **[Part 10 — Test Your Understanding](#part-10--test-your-understanding)**
+
 - [Quiz (10 MCQ)](#quiz--10-mcq)
 - [50. Written Questions](#50-written-questions)
 - [What should you learn next?](#what-should-you-learn-next)
